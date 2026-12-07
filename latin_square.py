@@ -32,10 +32,25 @@ def generate_latin_squares(order):
     square = []
     for _ in range(order):
         square.append([0] * order)
-    completed_squares = []
 
-    def fill_cell(row_index, column_index):
-        if row_index == order:
+    return _complete_square(square)
+
+
+def _complete_square(partial_square, limit=None):
+    square = []
+    for row in partial_square:
+        square.append(row.copy())
+
+    order = len(square)
+    completed_squares = []
+    empty_cells = []
+    for row_index in range(order):
+        for column_index in range(order):
+            if square[row_index][column_index] == 0:
+                empty_cells.append((row_index, column_index))
+
+    def fill_cell(cell_index):
+        if cell_index == len(empty_cells):
             # Save a copy because we reuse square for the next result.
             saved_square = []
             for row in square:
@@ -43,11 +58,7 @@ def generate_latin_squares(order):
             completed_squares.append(saved_square)
             return
 
-        next_row = row_index
-        next_column = column_index + 1
-        if next_column == order:
-            next_row += 1
-            next_column = 0
+        row_index, column_index = empty_cells[cell_index]
 
         # A number is taken if it is already in this row or column.
         used_symbols = set(square[row_index])
@@ -57,11 +68,13 @@ def generate_latin_squares(order):
         for symbol in range(1, order + 1):
             if symbol not in used_symbols:
                 square[row_index][column_index] = symbol
-                fill_cell(next_row, next_column)
+                fill_cell(cell_index + 1)
                 # Clear this spot before trying another number.
                 square[row_index][column_index] = 0
+                if limit is not None and len(completed_squares) == limit:
+                    return
 
-    fill_cell(0, 0)
+    fill_cell(0)
     return completed_squares
 
 
