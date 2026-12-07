@@ -6,6 +6,7 @@ from critical_sets import (
     is_defining_set,
 )
 from latin_square import display_square, generate_latin_squares, is_latin_square
+from trades import find_essential_clues, find_trade_constraints
 
 
 def main():
@@ -27,6 +28,7 @@ def main():
     display_square(partial_square)
     print(f"Valid complete square? {is_latin_square(partial_square)}")
     show_phase_two()
+    show_phase_three()
 
 
 def show_clues(label, partial_square, target_square):
@@ -57,6 +59,23 @@ def show_phase_two():
     show_clues("Three clues", [[1, 2, 0], [2, 0, 0], [0, 0, 0]], target_square)
     show_clues("Four clues", [[1, 2, 3], [2, 0, 0], [0, 0, 0]], target_square)
     show_clues("Two clues", [[1, 2, 0], [0, 0, 0], [0, 0, 0]], target_square)
+
+
+def show_phase_three():
+    print("Phase 3 Latin trade constraints")
+    for order in (3, 4):
+        target = generate_latin_squares(order)[0]
+        constraints = find_trade_constraints(target)
+        print(f"Order {order}: {len(constraints)} inclusion-minimal constraints")
+
+    # These three clues form a critical set for the first order-3 square.
+    target = generate_latin_squares(3)[0]
+    remaining_positions = {(0, 0), (0, 1), (1, 0)}
+    essential_positions = find_essential_clues(
+        remaining_positions, find_trade_constraints(target)
+    )
+    display_positions = [(row + 1, column + 1) for row, column in sorted(essential_positions)]
+    print(f"Essential clues in the three-clue example (row, column): {display_positions}")
 
 
 if __name__ == "__main__":
