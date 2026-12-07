@@ -3,7 +3,7 @@ from itertools import combinations
 
 from critical_sets import find_removable_clues, is_defining_set
 from latin_square import generate_latin_squares
-from trades import find_essential_clues, find_trade_constraints
+from trades import find_essential_clues, find_legal_moves, find_trade_constraints
 
 
 class TradeTests(unittest.TestCase):
@@ -41,6 +41,10 @@ class TradeTests(unittest.TestCase):
                     remaining = set(positions).difference(removed)
                     hits_all = all(remaining & rule for rule in constraints)
                     self.assertEqual(hits_all, is_defining_set(partial, target))
+                    self.assertEqual(
+                        find_legal_moves(remaining, constraints),
+                        find_removable_clues(partial),
+                    )
                     if hits_all:
                         removable = set(find_removable_clues(partial))
                         self.assertEqual(

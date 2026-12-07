@@ -36,3 +36,14 @@ def find_essential_clues(remaining_positions, constraints):
         if len(covered_positions) == 1:
             essential_positions.update(covered_positions)
     return essential_positions
+
+
+def find_legal_moves(remaining_positions, constraints):
+    """List removable target clue positions in row-major order."""
+    # The state must already rule out every alternative completion.
+    if any(constraint.isdisjoint(remaining_positions) for constraint in constraints):
+        return []
+
+    # Every other clue can be removed while still hitting all constraints.
+    essential_positions = find_essential_clues(remaining_positions, constraints)
+    return sorted(remaining_positions - essential_positions)

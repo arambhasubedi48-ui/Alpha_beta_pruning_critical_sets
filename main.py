@@ -6,7 +6,7 @@ from critical_sets import (
     is_defining_set,
 )
 from latin_square import display_square, generate_latin_squares, is_latin_square
-from trades import find_essential_clues, find_trade_constraints
+from trades import find_essential_clues, find_legal_moves, find_trade_constraints
 
 
 def main():
@@ -29,6 +29,7 @@ def main():
     print(f"Valid complete square? {is_latin_square(partial_square)}")
     show_phase_two()
     show_phase_three()
+    show_phase_four()
 
 
 def show_clues(label, partial_square, target_square):
@@ -76,6 +77,17 @@ def show_phase_three():
     )
     display_positions = [(row + 1, column + 1) for row, column in sorted(essential_positions)]
     print(f"Essential clues in the three-clue example (row, column): {display_positions}")
+
+
+def show_phase_four():
+    print("\nPhase 4 legal clue removals")
+    target = generate_latin_squares(3)[0]
+    constraints = find_trade_constraints(target)
+    remaining_positions = {(0, 0), (0, 1), (0, 2), (1, 0)}
+    legal_moves = find_legal_moves(remaining_positions, constraints)
+    print("Legal moves from the four-clue example (row, column):")
+    for row, column in legal_moves:
+        print(f"  ({row + 1}, {column + 1}) removes {target[row][column]}")
 
 
 if __name__ == "__main__":
