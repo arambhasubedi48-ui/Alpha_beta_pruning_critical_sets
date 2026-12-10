@@ -3,6 +3,7 @@ from itertools import combinations
 
 from critical_sets import find_removable_clues, is_defining_set
 from latin_square import generate_latin_squares
+from search import alpha_beta, minimax
 from trades import find_essential_clues, find_legal_moves, find_trade_constraints
 
 
@@ -51,6 +52,49 @@ class TradeTests(unittest.TestCase):
                             find_essential_clues(remaining, constraints),
                             remaining - removable,
                         )
+
+
+class MinimaxTests(unittest.TestCase):
+    def test_players_choose_different_critical_set_sizes(self):
+        first, second, third = (0, 0), (0, 1), (0, 2)
+        positions = {first, second, third}
+        constraints = [{first, second}, {first, third}]
+
+        # Removing first leaves two essential clues. Either other move
+        # forces one more removal and leaves just first.
+        for player, expected_value in (("MAX", 2), ("MIN", 1)):
+            result = minimax(positions, constraints, player)
+            self.assertEqual(result["value"], expected_value)
+            self.assertEqual(result["nodes_visited"], 6)
+            self.assertGreaterEqual(result["elapsed_seconds"], 0)
+        self.assertEqual(positions, {first, second, third})
+
+    def test_terminal_critical_set_scores_its_remaining_clues(self):
+        target = generate_latin_squares(3)[0]
+        constraints = find_trade_constraints(target)
+        positions = {(0, 0), (0, 1), (1, 0)}
+        result = minimax(positions, constraints, "MIN")
+        self.assertEqual(result["value"], 3)
+        self.assertEqual(result["nodes_visited"], 1)
+
+    def test_rejects_starting_state_that_does_not_define_the_target(self):
+        target = generate_latin_squares(3)[0]
+        with self.assertRaises(ValueError):
+            minimax(set(), find_trade_constraints(target), "MAX")
+
+
+class AlphaBetaTests(unittest.TestCase):
+    def test_matches_minimax_and_prunes_for_both_starting_players(self):
+        target = generate_latin_squares(3)[0]
+        constraints = find_trade_constraints(target)
+        positions = {(row, column) for row in range(3) for column in range(3)}
+
+        for player in ("MAX", "MIN"):
+            with self.subTest(player=player):
+                baseline = minimax(positions, constraints, player)
+                pruned = alpha_beta(positions, constraints, player)
+                self.assertEqual(pruned["value"], baseline["value"])
+                self.assertLess(pruned["nodes_visited"], baseline["nodes_visited"])
 
 
 if __name__ == "__main__":

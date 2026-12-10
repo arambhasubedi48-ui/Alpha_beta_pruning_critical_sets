@@ -6,6 +6,7 @@ from critical_sets import (
     is_defining_set,
 )
 from latin_square import display_square, generate_latin_squares, is_latin_square
+from search import alpha_beta, minimax
 from trades import find_essential_clues, find_legal_moves, find_trade_constraints
 
 
@@ -30,6 +31,7 @@ def main():
     show_phase_two()
     show_phase_three()
     show_phase_four()
+    show_phase_five()
 
 
 def show_clues(label, partial_square, target_square):
@@ -88,6 +90,27 @@ def show_phase_four():
     print("Legal moves from the four-clue example (row, column):")
     for row, column in legal_moves:
         print(f"  ({row + 1}, {column + 1}) removes {target[row][column]}")
+
+
+def show_search_results(algorithm, positions, constraints):
+    for player in ("MAX", "MIN"):
+        result = algorithm(positions, constraints, player)
+        print(
+            f"{player} starts: value {result['value']}, "
+            f"{result['nodes_visited']} nodes, {result['elapsed_seconds']:.4f} seconds"
+        )
+
+
+def show_phase_five():
+    target = generate_latin_squares(3)[0]
+    constraints = find_trade_constraints(target)
+    positions = {(row, column) for row in range(3) for column in range(3)}
+
+    print("\nPhase 5 standard Minimax on a full order-3 square")
+    show_search_results(minimax, positions, constraints)
+
+    print("\nPhase 6 alpha-beta pruning on the same square")
+    show_search_results(alpha_beta, positions, constraints)
 
 
 if __name__ == "__main__":
