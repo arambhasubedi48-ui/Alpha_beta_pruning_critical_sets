@@ -5,6 +5,7 @@ from critical_sets import (
     is_critical_set,
     is_defining_set,
 )
+from heuristics import order_moves_h1
 from latin_square import display_square, generate_latin_squares, is_latin_square
 from search import alpha_beta, minimax
 from trades import find_essential_clues, find_legal_moves, find_trade_constraints
@@ -92,25 +93,30 @@ def show_phase_four():
         print(f"  ({row + 1}, {column + 1}) removes {target[row][column]}")
 
 
-def show_search_results(algorithm, positions, constraints):
-    for player in ("MAX", "MIN"):
-        result = algorithm(positions, constraints, player)
-        print(
-            f"{player} starts: value {result['value']}, "
-            f"{result['nodes_visited']} nodes, {result['elapsed_seconds']:.4f} seconds"
-        )
-
-
 def show_phase_five():
     target = generate_latin_squares(3)[0]
     constraints = find_trade_constraints(target)
     positions = {(row, column) for row in range(3) for column in range(3)}
 
-    print("\nPhase 5 standard Minimax on a full order-3 square")
-    show_search_results(minimax, positions, constraints)
-
-    print("\nPhase 6 alpha-beta pruning on the same square")
-    show_search_results(alpha_beta, positions, constraints)
+    print("\nPhases 5-7: search comparison on a full order-3 square")
+    display_square(target)
+    for player in ("MAX", "MIN"):
+        print(f"\n{player} starts (node reduction relative to standard alpha-beta)")
+        exhaustive = minimax(positions, constraints, player)
+        standard = alpha_beta(positions, constraints, player)
+        ordered = alpha_beta(positions, constraints, player, move_ordering=order_moves_h1)
+        baseline_nodes = standard["nodes_visited"]
+        for name, result in (
+            ("Minimax", exhaustive),
+            ("Alpha-beta", standard),
+            ("Alpha-beta with H1", ordered),
+        ):
+            nodes = result["nodes_visited"]
+            reduction = 100 * (baseline_nodes - nodes) / baseline_nodes
+            print(
+                f"{name}: value {result['value']}, {nodes} nodes, "
+                f"{result['elapsed_seconds']:.6f} seconds, {reduction:.2f}% reduction"
+            )
 
 
 if __name__ == "__main__":
