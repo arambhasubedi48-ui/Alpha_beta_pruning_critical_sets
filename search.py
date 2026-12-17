@@ -40,8 +40,8 @@ def minimax(remaining_positions, constraints, starting_player="MAX"):
     }
 
 
-def alpha_beta(remaining_positions, constraints, starting_player="MAX"):
-    """Search for the minimax score while pruning branches using alpha and beta."""
+def alpha_beta(remaining_positions, constraints, starting_player="MAX", move_ordering=None):
+    """Use row-major moves unless a strategy reorders them at each turn."""
     _validate_start(remaining_positions, constraints, starting_player)
     nodes_visited = 0
 
@@ -51,6 +51,9 @@ def alpha_beta(remaining_positions, constraints, starting_player="MAX"):
         legal_moves = find_legal_moves(positions, constraints)
         if not legal_moves:
             return len(positions)
+
+        if move_ordering is not None:
+            legal_moves = move_ordering(positions, constraints, legal_moves, maximizing)
 
         best = float("-inf") if maximizing else float("inf")
         for move in legal_moves:

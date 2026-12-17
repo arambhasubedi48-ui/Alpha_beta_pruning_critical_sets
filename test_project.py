@@ -2,6 +2,7 @@ import unittest
 from itertools import combinations
 
 from critical_sets import find_removable_clues, is_defining_set
+from heuristics import h1_scores, order_moves_h1
 from latin_square import generate_latin_squares
 from search import alpha_beta, minimax
 from trades import find_essential_clues, find_legal_moves, find_trade_constraints
@@ -83,6 +84,35 @@ class MinimaxTests(unittest.TestCase):
             minimax(set(), find_trade_constraints(target), "MAX")
 
 
+class H1Tests(unittest.TestCase):
+    def setUp(self):
+        self.positions = {(0, 0), (0, 1), (1, 0), (1, 1)}
+        self.constraints = [{(0, 0), (0, 1)}, {(0, 0), (1, 0)}, {(1, 1)}]
+        self.moves = find_legal_moves(self.positions, self.constraints)
+
+    def test_counts_only_newly_essential_clues(self):
+        # (1, 1) is already essential. Removing (0, 0) forces both neighbors.
+        scores = h1_scores(self.positions, self.constraints, self.moves)
+        self.assertEqual(scores, {(0, 0): 2, (0, 1): 1, (1, 0): 1})
+
+    def test_order_and_row_major_ties_for_both_players(self):
+        moves = self.moves[::-1]
+        args = self.positions, self.constraints, moves
+        self.assertEqual(order_moves_h1(*args, True), [(0, 0), (0, 1), (1, 0)])
+        self.assertEqual(order_moves_h1(*args, False), [(0, 1), (1, 0), (0, 0)])
+
+    def test_preserves_inputs_and_all_legal_moves(self):
+        positions = self.positions.copy()
+        constraints = [rule.copy() for rule in self.constraints]
+        moves = self.moves.copy()
+        for maximizing in (True, False):
+            ordered = order_moves_h1(self.positions, self.constraints, self.moves, maximizing)
+            self.assertCountEqual(ordered, moves)
+        self.assertEqual(self.positions, positions)
+        self.assertEqual(self.constraints, constraints)
+        self.assertEqual(self.moves, moves)
+
+
 class AlphaBetaTests(unittest.TestCase):
     def test_matches_minimax_and_prunes_for_both_starting_players(self):
         target = generate_latin_squares(3)[0]
@@ -93,6 +123,8 @@ class AlphaBetaTests(unittest.TestCase):
             with self.subTest(player=player):
                 baseline = minimax(positions, constraints, player)
                 pruned = alpha_beta(positions, constraints, player)
+                ordered = alpha_beta(positions, constraints, player, move_ordering=order_moves_h1)
+                self.assertEqual(ordered["value"], baseline["value"])
                 self.assertEqual(pruned["value"], baseline["value"])
                 self.assertLess(pruned["nodes_visited"], baseline["nodes_visited"])
 
