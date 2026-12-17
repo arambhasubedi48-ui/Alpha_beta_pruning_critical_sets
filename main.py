@@ -23,7 +23,7 @@ def main():
     partial_square = [
         [1, 0, 3],
         [0, 3, 1],
-        [3, 1, 0],
+        [3, 1, 1],
     ]
     print("Partial square (0 marks an empty cell)")
     display_square(partial_square)
