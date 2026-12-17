@@ -1,0 +1,39 @@
+         4643785 function calls (4615381 primitive calls) in 1.629 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  1034712    0.642    0.000    0.943    0.000 incremental.py:26(_change)
+    56808    0.352    0.000    1.292    0.000 incremental.py:50(toggle)
+  2463696    0.271    0.000    0.271    0.000 incremental.py:4(bits)
+28692/288    0.096    0.000    1.542    0.005 performance.py:89(visit)
+   443964    0.058    0.000    0.058    0.000 {method 'get' of 'dict' objects}
+    56808    0.051    0.000    1.362    0.000 performance.py:80(toggle)
+      288    0.018    0.000    0.033    0.000 incremental.py:12(__init__)
+    84768    0.018    0.000    0.027    0.000 performance.py:39(<genexpr>)
+    50856    0.017    0.000    0.023    0.000 incremental.py:66(score)
+   137112    0.016    0.000    0.016    0.000 {built-in method time.perf_counter}
+    11316    0.016    0.000    0.061    0.000 incremental.py:70(ranking)
+    11604    0.015    0.000    0.038    0.000 {built-in method builtins.sorted}
+    85080    0.010    0.000    0.010    0.000 {method 'bit_count' of 'int' objects}
+     8928    0.010    0.000    0.037    0.000 {built-in method builtins.sum}
+    57672    0.007    0.000    0.007    0.000 {built-in method builtins.len}
+      288    0.007    0.000    0.084    0.000 performance.py:28(__init__)
+    28692    0.006    0.000    0.006    0.000 {method 'add' of 'set' objects}
+    17412    0.005    0.000    0.005    0.000 performance.py:70(save)
+    41352    0.005    0.000    0.005    0.000 {method 'append' of 'list' objects}
+     9216    0.002    0.000    0.004    0.000 search.py:9(<genexpr>)
+     8928    0.002    0.000    0.002    0.000 {method 'isdisjoint' of 'set' objects}
+      288    0.002    0.000    1.545    0.005 performance.py:202(run)
+      288    0.001    0.000    0.006    0.000 {built-in method builtins.any}
+      288    0.000    0.000    0.000    0.000 {method 'update' of 'dict' objects}
+      576    0.000    0.000    0.000    0.000 {built-in method fromkeys}
+     1308    0.000    0.000    0.000    0.000 performance.py:205(<genexpr>)
+      288    0.000    0.000    0.006    0.000 search.py:6(_validate_start)
+     1200    0.000    0.000    0.000    0.000 {built-in method builtins.max}
+      576    0.000    0.000    0.000    0.000 {method 'copy' of 'dict' objects}
+      492    0.000    0.000    0.000    0.000 {built-in method builtins.min}
+      288    0.000    0.000    0.000    0.000 {method 'items' of 'dict' objects}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+
+

@@ -1,0 +1,64 @@
+{
+  "tune": true,
+  "profile": false,
+  "nodes": 250000,
+  "seconds": 5,
+  "reps": 5,
+  "batch_ms": 5,
+  "output": "results\\performance_v2",
+  "configs": {
+    "T4-7": {
+      "order": "adaptive",
+      "thresholds": [
+        4,
+        7
+      ]
+    },
+    "T3-6": {
+      "order": "adaptive",
+      "thresholds": [
+        3,
+        6
+      ]
+    },
+    "T5-8": {
+      "order": "adaptive",
+      "thresholds": [
+        5,
+        8
+      ]
+    },
+    "T6-9": {
+      "order": "adaptive",
+      "thresholds": [
+        6,
+        9
+      ]
+    },
+    "Array-B": {
+      "bounds": true,
+      "table": "array"
+    },
+    "Minimal-B": {
+      "minimal": true,
+      "bounds": true
+    },
+    "Minimal-Array-B": {
+      "minimal": true,
+      "bounds": true,
+      "table": "array"
+    },
+    "Adaptive-B": {
+      "order": "adaptive",
+      "bounds": true
+    },
+    "IH3-B": {
+      "order": "H3",
+      "incremental": true,
+      "bounds": true
+    }
+  },
+  "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.7"
+}

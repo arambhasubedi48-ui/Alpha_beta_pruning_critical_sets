@@ -1,0 +1,106 @@
+{
+  "tune": false,
+  "profile": false,
+  "nodes": 250000,
+  "seconds": 5,
+  "reps": 5,
+  "batch_ms": 5,
+  "output": "results\\performance_v2",
+  "configs": {
+    "AB": {},
+    "H3": {},
+    "Core": {},
+    "Eager": {
+      "order": "H3"
+    },
+    "IH3": {
+      "order": "H3",
+      "incremental": true
+    },
+    "AB-B": {
+      "bounds": true
+    },
+    "IH3-B": {
+      "order": "H3",
+      "incremental": true,
+      "bounds": true
+    },
+    "Adaptive": {
+      "order": "adaptive",
+      "thresholds": [
+        6,
+        9
+      ]
+    },
+    "Lazy-H3": {
+      "order": "lazy"
+    },
+    "Array": {
+      "table": "array"
+    },
+    "NoTT": {
+      "table": "none"
+    },
+    "Hint": {
+      "hint": true
+    },
+    "BasicTT": {
+      "enhanced": false
+    },
+    "Array-B": {
+      "bounds": true,
+      "table": "array"
+    },
+    "Adaptive-B": {
+      "order": "adaptive",
+      "thresholds": [
+        6,
+        9
+      ],
+      "bounds": true
+    },
+    "Minimal": {
+      "minimal": true
+    },
+    "Minimal-B": {
+      "minimal": true,
+      "bounds": true
+    },
+    "Minimal-Array-B": {
+      "minimal": true,
+      "bounds": true,
+      "table": "array"
+    },
+    "Combined": {
+      "minimal": true,
+      "bounds": true,
+      "table": "array"
+    },
+    "Core-fast": {
+      "research": false
+    },
+    "AB-B-fast": {
+      "bounds": true,
+      "research": false
+    },
+    "Combined-fast": {
+      "minimal": true,
+      "bounds": true,
+      "table": "array",
+      "research": false
+    },
+    "Eager-fast": {
+      "order": "H3",
+      "research": false
+    },
+    "IH3-B-fast": {
+      "order": "H3",
+      "incremental": true,
+      "bounds": true,
+      "research": false
+    }
+  },
+  "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.7"
+}

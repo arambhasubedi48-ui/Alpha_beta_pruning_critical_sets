@@ -1,0 +1,31 @@
+         967885 function calls (935233 primitive calls) in 0.283 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+32940/288    0.158    0.000    0.238    0.001 performance.py:89(visit)
+   612168    0.060    0.000    0.060    0.000 {method 'bit_count' of 'int' objects}
+    84768    0.015    0.000    0.024    0.000 performance.py:39(<genexpr>)
+   108780    0.013    0.000    0.013    0.000 {method 'get' of 'dict' objects}
+     8928    0.010    0.000    0.034    0.000 {built-in method builtins.sum}
+    41148    0.006    0.000    0.006    0.000 incremental.py:4(bits)
+      288    0.005    0.000    0.044    0.000 performance.py:28(__init__)
+    32940    0.005    0.000    0.005    0.000 {method 'add' of 'set' objects}
+    17784    0.004    0.000    0.004    0.000 performance.py:70(save)
+     9216    0.002    0.000    0.003    0.000 search.py:9(<genexpr>)
+     8928    0.001    0.000    0.001    0.000 {method 'isdisjoint' of 'set' objects}
+      288    0.001    0.000    0.239    0.001 performance.py:202(run)
+      288    0.001    0.000    0.004    0.000 {built-in method builtins.any}
+     3444    0.000    0.000    0.000    0.000 {built-in method builtins.max}
+      288    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}
+      288    0.000    0.000    0.000    0.000 {method 'update' of 'dict' objects}
+     1500    0.000    0.000    0.000    0.000 {built-in method builtins.min}
+     1308    0.000    0.000    0.000    0.000 performance.py:205(<genexpr>)
+      288    0.000    0.000    0.004    0.000 search.py:6(_validate_start)
+      864    0.000    0.000    0.000    0.000 {built-in method builtins.len}
+      864    0.000    0.000    0.000    0.000 {built-in method time.perf_counter}
+      288    0.000    0.000    0.000    0.000 {built-in method fromkeys}
+      288    0.000    0.000    0.000    0.000 {method 'items' of 'dict' objects}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+
+

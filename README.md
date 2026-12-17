@@ -101,3 +101,40 @@ The primary experiment used 11 development and 13 held-out positions, both start
 Inspect [paired measurements](results/reference_pairs.csv), [summary statistics](results/reference_summary.csv), [optimized results](results/bitmask_tt_summary.csv) and the [state census](results/census.csv). Raw JSONL includes target matrices, coordinates, seeds, limits, scores and principal variations.
 
 The sample spans one order-3 and two order-4 targets. It cannot establish general scalability. Next steps include isolating the cost of each optimization, testing more intermediate positions and investigating why pressure works better as a tie-breaker here than as a primary key.
+
+## Performance study v2
+
+See the [performance report](docs/performance_report.md) and [paired measurements](results/performance_v2/paired.csv). On 13 fresh positions with both turns, Combined saved 44.91% mean paired wall time versus original optimized AB and 62.56% versus original optimized H3. Holding the new engine fixed, essential-clue bounds saved 15.51% versus Core. Incremental and lazy H3 were slower than eager ordering. All original engines and historical datasets remain available.
+
+The optional Engine in performance.py uses a new table per instance. Its research mode reports diagnostic counters. Fast mode omits detailed instrumentation. For example, using the positions and constraints from the earlier example (or computing rules directly from target)
+
+~~~python
+from performance import Engine
+
+result = Engine(positions, find_trade_constraints(target), "MAX",
+                minimal=True, bounds=True, table="array", research=False,
+                node_limit=250000, time_limit=5).run()
+print(result["status"], result["value"], result["best_move"])
+~~~
+
+incremental.py maintains reversible supports, partner counts and triple pressure. benchmark_v2.py runs the cold-cache experiments, analyze_v2.py builds summaries and eleven PNG/PDF pairs, and test_performance.py checks all three target systems.
+
+Use the Python setup above. These PowerShell commands reproduce the baseline in its own directory, then run the study using the saved development choices. They replace corresponding v2 outputs only.
+
+~~~powershell
+& $p -B -m unittest -v
+& $p -B experiments.py --full --optimized --output results/performance_v2/baseline
+& $p -B -c "import analysis as a; a.ROOT=a.Path('results/performance_v2/baseline'); a.analyze()"
+& $p -B benchmark_v2.py --profile
+& $p -B benchmark_v2.py --reps 5 --batch-ms 5 --seconds 5 --nodes 250000
+& $p -B analyze_v2.py
+~~~
+
+For a new development selection, run the following in a separate directory. Timing-based choices can change. Use the archived [frozen configuration](results/performance_v2/frozen.json) for the reported comparisons.
+
+~~~powershell
+& $p -B benchmark_v2.py --tune --output quick_results/v2
+& $p -B benchmark_v2.py --output quick_results/v2
+~~~
+
+The analysis script reads the standard results/performance_v2 directory. Its CSV files include both fast and detailed variants. Compare fast variants against Core-fast to keep instrumentation matched. The saved data include timing settings, random seeds in the scripts, per-position configuration and memory diagnostics.
